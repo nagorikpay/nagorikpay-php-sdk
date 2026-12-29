@@ -1,0 +1,133 @@
+{
+  "info": {
+    "name": "NagorikPay API",
+    "description": "NagorikPay payment gateway API \u2014 accept bKash, Nagad, Rocket, Upay and bank payments. Docs: https://nagorikpay.com/developers",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "api_key",
+      "value": "your-brand-api-key",
+      "description": "Your NagorikPay brand API key"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "API-KEY",
+            "value": "{{api_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cus_name\": \"Customer Name\",\n  \"cus_email\": \"customer@example.com\",\n  \"amount\": 500,\n  \"success_url\": \"https://your-site.com/payment/success\",\n  \"cancel_url\": \"https://your-site.com/payment/cancel\",\n  \"webhook_url\": \"https://your-site.com/nagorikpay/webhook\",\n  \"metadata\": {\n    \"order_id\": 123,\n    \"amount_bdt\": 500\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://secure-pay.nagorikpay.com/api/payment/create",
+          "protocol": "https",
+          "host": [
+            "secure-pay",
+            "nagorikpay",
+            "com"
+          ],
+          "path": [
+            "api",
+            "payment",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Transaction Verify",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "API-KEY",
+            "value": "{{api_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"your-transaction-id\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.nagorikpay.com/api/transaction/verify",
+          "protocol": "https",
+          "host": [
+            "api",
+            "nagorikpay",
+            "com"
+          ],
+          "path": [
+            "api",
+            "transaction",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Legacy Payment Verify",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "API-KEY",
+            "value": "{{api_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"your-transaction-id\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://secure-pay.nagorikpay.com/api/payment/verify",
+          "protocol": "https",
+          "host": [
+            "secure-pay",
+            "nagorikpay",
+            "com"
+          ],
+          "path": [
+            "api",
+            "payment",
+            "verify"
+          ]
+        }
+      }
+    }
+  ]
+}
